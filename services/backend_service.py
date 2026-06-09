@@ -29,3 +29,28 @@ def get_user_tasks(user_id):
         return response.json()  # On suppose que la réponse est une liste de tâches
     except requests.RequestException as e:
         return f"Erreur lors de la récupération des tâches: {e}"
+
+
+def create_activity_log(log_data, token):
+    headers = {}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    response = requests.post(
+        f"{BACKEND_URL}/activity_logs",
+        json=log_data,
+        headers=headers,
+        timeout=10,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def update_activity_log_summary(screenshot_id, ocr_text):
+    response = requests.patch(
+        f"{BACKEND_URL}/activity_logs/{screenshot_id}/summary",
+        json={"ocr_text": ocr_text},
+        timeout=10,
+    )
+    response.raise_for_status()
+    return response.json()

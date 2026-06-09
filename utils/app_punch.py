@@ -9,7 +9,7 @@ import mss
 import mss.tools
 import platform
 
-USERNAME = os.environ.get("APP_LOGGED_USER") or getpass.getuser()
+USER_ID = os.environ.get("APP_LOGGED_USER") or getpass.getuser()
 APP_NAME = "Application Système de Contrôle (Qt)"
 
 # Pour la capture écran
@@ -29,7 +29,8 @@ def take_screenshot(event):
 
 def send_punch(event, start, end=None):
     data = {
-        "user": USERNAME,
+        "user": USER_ID,
+        "user_id": USER_ID,
         "app": APP_NAME,
         "start_app": start.strftime('%Y-%m-%d %H:%M:%S'),
         "fin_app": end.strftime('%Y-%m-%d %H:%M:%S') if end else None,

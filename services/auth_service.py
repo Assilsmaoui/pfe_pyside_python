@@ -4,14 +4,34 @@ from config.settings import BACKEND_URL
 
 import jwt
 
-def logout_user(token):
+def logout_user(token: str):
+    """
+    Appelle l'endpoint logout (POST /logout) en envoyant le token.
+    Le backend marque le compte comme inactif et invalide le token.
+    """
     try:
-        headers = {"Authorization": f"Bearer {token}"}
-        response = requests.post(f"{BACKEND_URL}/logout", headers=headers)
-        response.raise_for_status()
-        return True
-    except requests.RequestException:
+        if not token:
+            print("TOKEN MANQUANT")
+            return False
+
+        print("TOKEN LOGOUT =", token)
+
+        response = requests.post(
+            f"{BACKEND_URL}/logout",
+            json={"token": token},
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=5
+        )
+
+        print("STATUS CODE =", response.status_code)
+        print("RESPONSE =", response.text)
+
+        return response.status_code == 200
+
+    except requests.RequestException as e:
+        print("LOGOUT ERROR =", e)
         return False
+
 
 def login_user(username: str, password: str):
     try:

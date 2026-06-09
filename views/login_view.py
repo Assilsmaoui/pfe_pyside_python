@@ -92,7 +92,7 @@ class LoginViewQt(QWidget):
 
         # Labels
         # Labels modifiés pour plus de polyvalence
-        self.title_label = QLabel("Bienvenue") 
+        self.title_label = QLabel("Bienvenue ") 
         self.title_label.setObjectName("Title")
         self.title_label.setAlignment(Qt.AlignCenter)
 
@@ -142,14 +142,28 @@ class LoginViewQt(QWidget):
 
         result = login_user(username, password)
 
-        if isinstance(result, dict) and not result.get('error'):
-            if self.set_user_callback:
-                self.set_user_callback(result.get('username'))
-            if self.on_success:
-                self.on_success(result)
+        
+        if isinstance(result, dict):
+
+            token = result.get("access_token")
+            print("TOKEN =", token)
+
+            if token:
+                self.token = token
+
+            if result.get("error") is None:
+
+                if self.set_user_callback:
+                    self.set_user_callback(result.get("username"))
+
+                if self.on_success:
+                    self.on_success(result)
+
+            else:
+                self.show_error(result.get("error"))
+
         else:
-            error_msg = result if isinstance(result, str) else result.get('error', "Erreur d'accès")
-            self.show_error(error_msg)
+            print("ERROR LOGIN RESULT INVALID")
 
     def show_error(self, message):
         self.error_label.setText(message)

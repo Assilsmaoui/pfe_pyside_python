@@ -1,5 +1,7 @@
 import requests
 from models.notification import Notification
+from views.notification_popup import NotificationPopup
+
 
 class NotificationService:
     BASE_URL = "http://localhost:8000/notifications"
@@ -12,7 +14,15 @@ class NotificationService:
             if resp.status_code == 200:
                 notifications_data = resp.json()
                 return [Notification.from_dict(n) for n in notifications_data]
-            else:
-                return []
+            return []
         except Exception:
             return []
+
+    @staticmethod
+    def show_notification(message: str):
+        popup = NotificationPopup(message)
+        popup.show()
+
+
+def show_notification(message: str):
+    NotificationService.show_notification(message)
